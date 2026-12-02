@@ -1,0 +1,18 @@
+# Local development material (not part of the release)
+/CLAUDE.md
+/.claude/
+/mise.toml
+/.mise.toml
+/dev/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Build and test leftovers
+node_modules/
+*.log
+*.zip

@@ -1,0 +1,153 @@
+:root {
+  color-scheme: light dark;
+  --bg: #F7F8FA;
+  --surface: #FFFFFF;
+  --text: #1F2328;
+  --muted: #5C636E;
+  --border: #E3E6EB;
+  --field-border: #D0D5DC;
+  --accent: #2563EB;
+  --accent-hover: #1D4ED8;
+  --on-accent: #FFFFFF;
+  --info-bg: #EEF3FF;
+  --info-border: #BFD2FB;
+  --ok: #1A7F37;
+  --error: #B42318;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17191C;
+    --surface: #212429;
+    --text: #E6E8EB;
+    --muted: #9BA3AE;
+    --border: #33373D;
+    --field-border: #464B52;
+    --accent: #6B9BFF;
+    --accent-hover: #8DB2FF;
+    --on-accent: #0E1420;
+    --info-bg: #1C2740;
+    --info-border: #2F4A80;
+    --ok: #4CC26B;
+    --error: #FF7B72;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/20px system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 40px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+header { display: flex; flex-direction: column; gap: 4px; }
+h1 { margin: 0; font-size: 22px; line-height: 28px; font-weight: 700; }
+h2 { margin: 0; font-size: 16px; line-height: 22px; font-weight: 600; }
+p { margin: 0; }
+a { color: var(--accent); }
+a:hover { color: var(--accent-hover); }
+
+.muted, .help, .optional { color: var(--muted); }
+.optional { font-weight: 400; }
+.help { font-size: 12px; line-height: 16px; }
+.indent { padding-left: 32px; }
+
+.banner {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--info-bg);
+  border: 1px solid var(--info-border);
+}
+.banner svg { flex: none; margin-top: 1px; color: var(--accent); }
+.banner[hidden] { display: none; }
+
+form { display: flex; flex-direction: column; gap: 24px; }
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.field { display: flex; flex-direction: column; gap: 6px; }
+label, .label { font-size: 13px; line-height: 18px; font-weight: 600; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; }
+.row.center { align-items: center; gap: 12px; }
+.row > input { flex: 1; min-width: 0; }
+.row > input[type="time"] { flex: none; }
+
+input[type="url"], input[type="password"], input[type="text"], input[type="time"] {
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--field-border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+select {
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--field-border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--error); }
+input[hidden], select[hidden] { display: none; }
+input:disabled { opacity: 0.5; }
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+}
+.check input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
+
+.btn {
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 8px;
+  border: 1px solid var(--field-border);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-outline { border-color: var(--accent); color: var(--accent); }
+.btn-primary { border: none; padding: 0 24px; background: var(--accent); color: var(--on-accent); }
+.btn-primary:hover { background: var(--accent-hover); }
+.btn:disabled { opacity: 0.6; cursor: default; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.field-error { color: var(--error); font-size: 12px; line-height: 16px; }
+.field-error:empty { display: none; }
+
+.status { font-size: 13px; line-height: 18px; color: var(--muted); }
+.status.ok { color: var(--ok); }
+.status.error { color: var(--error); }
+
+footer { display: flex; justify-content: flex-end; align-items: center; gap: 12px; }

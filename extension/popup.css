@@ -1,0 +1,234 @@
+:root {
+  color-scheme: light dark;
+  --bg: #FFFFFF;
+  --text: #1F2328;
+  --muted: #5C636E;
+  --border: #D0D5DC;
+  --field-bg: #FFFFFF;
+  --field-locked: #F3F4F6;
+  --accent: #2563EB;
+  --accent-hover: #1D4ED8;
+  --accent-disabled: #8FB0F2;
+  --on-accent: #FFFFFF;
+  --ok: #1A7F37;
+  --error: #B42318;
+  --error-text: #9B1C1C;
+  --error-bg: #FDECEC;
+  --error-border: #F1B5B5;
+  --warn-text: #6B3A00;
+  --warn-bg: #FFF4E5;
+  --warn-border: #F0C27B;
+  --warn-btn: #8A4B00;
+  --danger: #B42318;
+  --danger-border: #E5A3A3;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #212429;
+    --text: #E6E8EB;
+    --muted: #9BA3AE;
+    --border: #464B52;
+    --field-bg: #1A1C20;
+    --field-locked: #2A2D32;
+    --accent: #6B9BFF;
+    --accent-hover: #8DB2FF;
+    --accent-disabled: #3A4D75;
+    --on-accent: #0E1420;
+    --ok: #4CC26B;
+    --error: #FF7B72;
+    --error-text: #FFB4AE;
+    --error-bg: #3A1D1D;
+    --error-border: #6E2B2B;
+    --warn-text: #F5D29A;
+    --warn-bg: #3A2A12;
+    --warn-border: #7A5520;
+    --warn-btn: #C27A1A;
+    --danger: #C4372B;
+    --danger-border: #7A3530;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  width: 380px;
+  min-height: 470px;
+  display: flex;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/20px system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+h1 { margin: 0; font-size: 18px; line-height: 24px; font-weight: 600; }
+p { margin: 0; color: var(--muted); }
+
+/* Not set up */
+.setup {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 40px;
+  text-align: center;
+}
+.setup svg { color: var(--accent); }
+
+/* Main form */
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+}
+
+.date-row { display: flex; align-items: center; gap: 8px; }
+.icon-btn, .date-btn {
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--field-bg);
+  color: var(--text);
+  cursor: pointer;
+}
+.icon-btn { width: 40px; flex: none; display: flex; align-items: center; justify-content: center; padding: 0; }
+.date-pick { flex: 1; position: relative; min-width: 0; }
+.date-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.date-btn svg { flex: none; color: var(--muted); }
+/* The native picker anchors to this invisible input under the date button. */
+#date-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.link-btn {
+  flex: none;
+  height: 40px;
+  padding: 0 6px;
+  border: none;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:disabled { opacity: 0.5; cursor: default; }
+
+.warn-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  color: var(--warn-text);
+  font-size: 13px;
+  line-height: 18px;
+}
+.warn-actions { display: flex; gap: 8px; }
+
+.hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: -6px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--muted);
+}
+.hint .link-btn { height: auto; padding: 0; }
+.muted-btn { color: var(--muted); }
+.btn-small {
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--field-bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-warn { border: none; background: var(--warn-btn); color: #FFFFFF; }
+
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field-head { display: flex; align-items: baseline; justify-content: space-between; }
+label { font-size: 13px; line-height: 18px; font-weight: 600; }
+.counter { font-size: 12px; line-height: 16px; color: var(--muted); }
+.counter.near { color: var(--error); }
+
+textarea {
+  field-sizing: content;  /* grows with the text: about 5 lines up to about 9, then scrolls */
+  min-height: 112px;
+  max-height: 202px;
+  resize: none;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--field-bg);
+  color: var(--text);
+  font: inherit;
+  line-height: 20px;
+}
+textarea:disabled, textarea:read-only { background: var(--field-locked); }
+textarea::placeholder { color: var(--muted); font-style: italic; }
+
+.error {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--error-bg);
+  border: 1px solid var(--error-border);
+  color: var(--error-text);
+  font-size: 13px;
+  line-height: 18px;
+}
+.error svg { flex: none; margin-top: 1px; }
+.error span { flex: 1; }
+.error .link-btn { height: auto; padding: 0; color: inherit; text-decoration: underline; }
+
+footer { margin-top: auto; display: flex; align-items: center; gap: 8px; }
+.status { flex: 1; font-size: 13px; line-height: 18px; color: var(--muted); }
+.status.is-ok { color: var(--ok); }
+.status.is-error { color: var(--error); }
+
+.btn {
+  height: 40px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-primary { background: var(--accent); color: var(--on-accent); }
+.btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+.btn-primary:disabled { background: var(--accent-disabled); opacity: 1; }
+.btn-plain { padding: 0 14px; border: 1px solid var(--border); background: var(--field-bg); color: var(--text); }
+.btn-danger-outline { padding: 0 14px; border: 1px solid var(--danger-border); background: var(--field-bg); color: var(--error); }
+.btn-danger { padding: 0 16px; background: var(--danger); color: #FFFFFF; }
+.setup .btn { height: 44px; }

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Journal · Settings</title>
+<link rel="icon" href="icons/32.png">
+<link rel="stylesheet" href="options.css">
+<script type="module" src="options.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Daily Journal · Settings</h1>
+    <p class="muted">Stored only in this browser. Your entries are never stored here.</p>
+  </header>
+
+  <div id="welcome" class="banner" hidden>
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+    <span>Welcome! Connect your Google Sheet to start. You need its Web App URL and key: see the setup guide that came with the extension, or ask your team sheet’s owner.</span>
+  </div>
+
+  <form id="form" novalidate>
+    <section class="card">
+      <h2>Connection</h2>
+      <div class="field">
+        <label for="url">Web App URL</label>
+        <input id="url" type="url" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec" aria-describedby="url-help url-error">
+        <span id="url-help" class="help">From Deploy → Manage deployments (or from the team sheet’s owner). Ends in /exec.</span>
+        <span id="url-error" class="field-error" aria-live="polite"></span>
+      </div>
+      <div class="field">
+        <label for="secret">Secret key</label>
+        <div class="row">
+          <input id="secret" type="password" autocomplete="off" spellcheck="false" aria-describedby="secret-help secret-error">
+          <button id="toggle-secret" type="button" class="btn" aria-pressed="false">Show</button>
+        </div>
+        <span id="secret-help" class="help">The key from your sheet’s Daily Journal → Set up, or the team key the sheet’s owner gave you.</span>
+        <span id="secret-error" class="field-error" aria-live="polite"></span>
+      </div>
+      <div class="field">
+        <label for="tab">Your tab <span class="optional">(team sheets)</span></label>
+        <select id="tab" aria-describedby="name-help name-error"></select>
+        <!-- Fallback for sheets whose script can't list its tabs yet (version 3). -->
+        <input id="name" type="text" autocomplete="off" spellcheck="false" maxlength="40" placeholder="Leave empty for your own journal" aria-describedby="name-help name-error" hidden>
+        <span id="name-help" class="help">Test connection loads the journal tabs from your sheet. In a team sheet, pick the tab with your name; otherwise keep Journal.</span>
+        <span id="name-error" class="field-error" aria-live="polite"></span>
+      </div>
+      <div class="row center">
+        <button id="test" type="button" class="btn btn-outline">Test connection</button>
+        <span id="test-status" class="status" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Daily reminder</h2>
+      <label class="check"><input id="reminder-on" type="checkbox">Remind me if I haven’t written today</label>
+      <div class="row center">
+        <label for="time" class="label">Time</label>
+        <input id="time" type="time" required aria-describedby="time-help time-error">
+        <span id="time-help" class="help">Silent notification, your computer’s local time</span>
+      </div>
+      <span id="time-error" class="field-error" aria-live="polite"></span>
+    </section>
+
+    <section class="card">
+      <h2>Deleting entries</h2>
+      <label class="check"><input id="allow-delete" type="checkbox">Allow deleting an entry from the popup</label>
+      <span class="help indent">Shows a Delete button that asks you to confirm before removing that date’s row.</span>
+    </section>
+
+    <footer>
+      <span id="save-status" class="status" aria-live="polite"></span>
+      <button id="save" type="submit" class="btn btn-primary">Save settings</button>
+    </footer>
+  </form>
+</main>
+</body>
+</html>
